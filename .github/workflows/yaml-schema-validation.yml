@@ -1,4 +1,9 @@
+# Lints repository YAML files and validates manifests against schemas.
+
 name: Repository-Wide YAML Schema Validation
+
+permissions:
+  contents: read
 
 on:
   push:
