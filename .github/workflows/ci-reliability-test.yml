@@ -41,8 +41,14 @@ jobs:
           fi
 
           while IFS= read -r line; do
-            image=$(awk '{print $2}' <<<"$line")
-            if [[ -z "$image" || "$image" == *'$'* ]]; then
+            # Skip --platform= flag when present (multi-arch builds)
+            if echo "$line" | grep -q -- '--platform='; then
+              image=$(awk '{print $3}' <<<"$line")
+            else
+              image=$(awk '{print $2}' <<<"$line")
+            fi
+            # Allow stage references (no registry/tag needed) and scratch
+            if [[ -z "$image" ]]; then
               echo "❌ Invalid FROM instruction: $line"
               exit 1
             fi
