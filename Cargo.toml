@@ -254,6 +254,10 @@ required-features = ["rest-api", "metrics"]
 name = "stellar-metrics-proxy"
 path = "src/bin/stellar-metrics-proxy.rs"
 
+[[bin]]
+name = "conventional-commit-check"
+path = "src/bin/conventional-commit-check.rs"
+
 
 
 [workspace]
