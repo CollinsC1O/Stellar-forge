@@ -1,6 +1,8 @@
 # Tests the PDB controller and drain-blocking behavior in a kind cluster.
 name: PDB controller kind e2e
 
+# Runs PDB controller unit tests and kind-based end-to-end tests.
+
 on:
   pull_request:
     paths:
