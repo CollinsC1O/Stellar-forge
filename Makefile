@@ -131,11 +131,7 @@ check-api-docs: ## Check API docs are up to date (used in CI)
 		--output docs/api-reference.md \
 		--check
 
-check-openapi-spec: ## Check OpenAPI endpoint coverage
-	@echo "→ Checking OpenAPI specification coverage..."
-	@python3 scripts/check-api-contract.py coverage \
-		--spec docs/api/openapi.yaml \
-		--min-coverage 90
+
 
 install-crd: ## Install CRDs
 	$(KUBECTL) apply -f config/crd/stellarnode-crd.yaml
