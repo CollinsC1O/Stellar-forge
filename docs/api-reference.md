@@ -1,4 +1,5 @@
 # StellarNode API Reference
+
 > Auto-generated from the CRD OpenAPI schema. Do not edit manually.
 > Re-generate with: `make generate-api-docs`
 
@@ -36,7 +37,6 @@
 ## Spec Fields
 
 Fields marked *(required)* must be present in every `StellarNode` manifest.
-
 
 ### `spec.alerting`
 
@@ -691,7 +691,7 @@ Fields marked *(required)* must be present in every `StellarNode` manifest.
 |---|---|
 | **Path** | `spec.drConfig.drillSchedule.schedule` |
 | **Type** | `string` |
-| **Description** | Cron expression for drill scheduling (e.g., "0 2 * * 0" for weekly Sunday 2 AM) |
+| **Description** | Cron expression for drill scheduling (e.g., `0 2 * * 0` for weekly Sunday 2 AM) |
 | **Required** | *(required)* |
 
 ##### `spec.drConfig.drillSchedule.timeoutSeconds`
@@ -1106,10 +1106,10 @@ Fields marked *(required)* must be present in every `StellarNode` manifest.
 |---|---|
 | **Path** | `spec.initContainers` |
 | **Type** | `array` of `object` |
-| **Description** | Optional init containers to run before the main Stellar container starts.
-These run to completion in order before the main container starts.
-Useful for tasks like fetching custom configuration, restoring state,
-or pre-populating volumes. |
+| **Description** | Optional init containers to run before the main Stellar container starts. |
+| | These run to completion in order before the main container starts. |
+| | Useful for tasks like fetching custom configuration, restoring state, |
+| | or pre-populating volumes. |
 | **Nullable** | `true` |
 
 ### `spec.loadBalancer`
@@ -2049,7 +2049,7 @@ or pre-populating volumes. |
 |---|---|
 | **Path** | `spec.snapshotSchedule.schedule` |
 | **Type** | `string` |
-| **Description** | Cron expression for scheduled snapshots (e.g. "0 2 * * *" for daily at 2 AM). If unset, snapshots are only taken when triggered via annotation `stellar.org/request-snapshot: "true"`. |
+| **Description** | Cron expression for scheduled snapshots (e.g. `0 2 * * *` for daily at 2 AM). If unset, snapshots are only taken when triggered via annotation `stellar.org/request-snapshot: "true"`. |
 | **Nullable** | `true` |
 
 #### `spec.snapshotSchedule.volumeSnapshotClassName`
@@ -2545,7 +2545,7 @@ or pre-populating volumes. |
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.csiRef` |
 | **Type** | `object` |
-| **Description** | Secrets Store CSI Driver — **recommended for production**.
+| **Description** | Secrets Store CSI Driver — **recommended for production**. |
 
 Mounts the seed directly from a KMS/Vault into the pod filesystem via a CSI volume.  The seed is never written to etcd.  The controller injects `STELLAR_SEED_FILE` into the container pointing at the mount path; stellar-core reads the key from that file path. |
 | **Nullable** | `true` |
@@ -2585,7 +2585,7 @@ Mounts the seed directly from a KMS/Vault into the pod filesystem via a CSI volu
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.externalRef` |
 | **Type** | `object` |
-| **Description** | External Secrets Operator — **recommended for production**.
+| **Description** | External Secrets Operator — **recommended for production**. |
 
 The operator creates an `ExternalSecret` CR which causes ESO to pull the seed from AWS Secrets Manager, GCP Secret Manager, HashiCorp Vault, or any other supported backend and materialise it as a Kubernetes Secret in the same namespace.  The seed value is never stored in the CRD itself. |
 | **Nullable** | `true` |
@@ -2615,9 +2615,9 @@ The operator creates an `ExternalSecret` CR which causes ESO to pull the seed fr
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.externalRef.remoteKey` |
 | **Type** | `string` |
-| **Description** | Path / identifier of the secret in the remote backend.
+| **Description** | Path / identifier of the secret in the remote backend. |
 
-Examples: - AWS Secrets Manager: `"prod/stellar/validator-seed"` - GCP Secret Manager: `"projects/MY_PROJECT/secrets/stellar-validator-seed"` - HashiCorp Vault: `"secret/data/stellar/validator"` |
+| | Examples: - AWS Secrets Manager: `"prod/stellar/validator-seed"` - GCP Secret Manager: `"projects/MY_PROJECT/secrets/stellar-validator-seed"` - HashiCorp Vault: `"secret/data/stellar/validator"` |
 | **Required** | *(required)* |
 
 ###### `spec.validatorConfig.seedSecretSource.externalRef.remoteProperty`
@@ -2626,7 +2626,7 @@ Examples: - AWS Secrets Manager: `"prod/stellar/validator-seed"` - GCP Secret Ma
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.externalRef.remoteProperty` |
 | **Type** | `string` |
-| **Description** | Property (field) inside the remote secret to extract.
+| **Description** | Property (field) inside the remote secret to extract. |
 
 Required for secrets that store a JSON object (e.g., `{"seed": "S..."}`) and you only want the `seed` value.  Leave empty to use the whole secret value as the seed. |
 | **Nullable** | `true` |
@@ -2646,9 +2646,9 @@ Required for secrets that store a JSON object (e.g., `{"seed": "S..."}`) and you
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.externalRef.secretStoreRef.kind` |
 | **Type** | `string` |
-| **Description** | Kind of the store resource.
+| **Description** | Kind of the store resource. |
 
-- `"SecretStore"` — namespaced store (only works within the same namespace) - `"ClusterSecretStore"` — cluster-wide store (recommended for production) |
+| | - `"SecretStore"` — namespaced store (only works within the same namespace) - `"ClusterSecretStore"` — cluster-wide store (recommended for production) |
 | **Default** | `ClusterSecretStore` |
 
 ###### `spec.validatorConfig.seedSecretSource.externalRef.secretStoreRef.name`
@@ -2666,7 +2666,7 @@ Required for secrets that store a JSON object (e.g., `{"seed": "S..."}`) and you
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.localRef` |
 | **Type** | `object` |
-| **Description** | Plain Kubernetes Secret — **development only**.
+| **Description** | Plain Kubernetes Secret — **development only**. |
 
 Points to an existing `Secret` in the same namespace.  The secret must contain the key specified in `key` (defaults to `STELLAR_CORE_SEED`). |
 | **Nullable** | `true` |
@@ -2696,7 +2696,7 @@ Points to an existing `Secret` in the same namespace.  The secret must contain t
 |---|---|
 | **Path** | `spec.validatorConfig.seedSecretSource.vaultRef` |
 | **Type** | `object` |
-| **Description** | HashiCorp Vault via the **Vault Agent Injector** (init + sidecar).
+| **Description** | HashiCorp Vault via the **Vault Agent Injector** (init + sidecar). |
 
 Requires the Vault Agent Injector mutating webhook in the cluster. The operator sets standard `vault.hashicorp.com/*` pod annotations; the injector adds the Vault Agent containers and renders the secret file under `/vault/secrets/`. |
 | **Nullable** | `true` |
@@ -2808,7 +2808,6 @@ Requires the Vault Agent Injector mutating webhook in the cluster. The operator 
 
 ## Status Fields
 
-
 ### `status.bgpStatus`
 
 | | |
@@ -2886,9 +2885,9 @@ Requires the Vault Agent Injector mutating webhook in the cluster. The operator 
 |---|---|
 | **Path** | `status.conditions` |
 | **Type** | `array` of `object` |
-| **Description** | Readiness conditions following Kubernetes conventions
+| **Description** | Readiness conditions following Kubernetes conventions |
 
-Standard conditions include: - Ready: True when all sub-resources are healthy and the node is operational - Progressing: True when the node is being created, updated, or syncing - Degraded: True when the node is operational but experiencing issues |
+| | Standard conditions include: - Ready: True when all sub-resources are healthy and the node is operational - Progressing: True when the node is being created, updated, or syncing - Degraded: True when the node is operational but experiencing issues |
 
 ### `status.drStatus`
 
@@ -3109,7 +3108,7 @@ Standard conditions include: - Ready: True when all sub-resources are healthy an
 |---|---|
 | **Path** | `status.phase` |
 | **Type** | `string` |
-| **Description** | Current phase of the node lifecycle (Pending, Creating, Running, Syncing, Ready, Failed, Degraded, Remediating, Terminating)
+| **Description** | Current phase of the node lifecycle (Pending, Creating, Running, Syncing, Ready, Failed, Degraded, Remediating, Terminating) |
 
 DEPRECATED: Use the conditions array instead. This field is maintained for backward compatibility and will be removed in a future version. The phase is now derived from the conditions. |
 | **Required** | *(required)* |
