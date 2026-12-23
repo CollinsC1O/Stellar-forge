@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 
 
+## Chart v1.0.0 (2026-12-23) [major]
+
+
+
+
 ## Chart v0.2.0 (2026-12-22) [minor]
 
 • Merge pull request #850 from aneagle-max/issue841
